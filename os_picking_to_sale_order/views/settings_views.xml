@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_auto_so" model="ir.ui.view">
+        <field name="name">res.config.settings.auto.so</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='stock']" position="inside">
+                <block title="Auto Sales Order from Delivery" name="auto_so_block">
+                    <setting string="Result" help="What is created when a delivery without a Sales Order is validated">
+                        <field name="auto_so_mode" widget="radio"/>
+                    </setting>
+                    <setting string="Operation types" help="Leave empty to use every delivery operation type">
+                        <field name="auto_so_picking_type_ids" widget="many2many_tags"
+                               domain="[('code', '=', 'outgoing'), ('company_id', '=', company_id)]"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_auto_so" model="ir.ui.view">
+        <field name="name">res.partner.form.auto.so</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="product.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <group name="sale" position="inside">
+                <field name="no_auto_sale_order"/>
+            </group>
+        </field>
+    </record>
+</odoo>
