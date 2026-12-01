@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_auto_so" model="ir.ui.view">
+        <field name="name">res.config.settings.auto.so</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='stock']" position="inside">
+                <h2>Auto Sales Order from Delivery</h2>
+                <div class="row mt16 o_settings_container" name="auto_so_block">
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Result</span>
+                            <div class="text-muted">What is created when a delivery without a Sales Order is validated</div>
+                            <field name="auto_so_mode" widget="radio"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Operation types</span>
+                            <div class="text-muted">Leave empty to use every delivery operation type</div>
+                            <field name="auto_so_picking_type_ids" widget="many2many_tags"
+                                   domain="[('code', '=', 'outgoing'), ('company_id', '=', company_id)]"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_auto_so" model="ir.ui.view">
+        <field name="name">res.partner.form.auto.so</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="product.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <group name="sale" position="inside">
+                <field name="no_auto_sale_order"/>
+            </group>
+        </field>
+    </record>
+</odoo>
