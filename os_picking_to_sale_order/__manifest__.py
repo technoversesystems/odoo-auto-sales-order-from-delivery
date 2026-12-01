@@ -1,0 +1,23 @@
+{
+    'name': 'Auto Sales Order from Delivery',
+    'summary': 'Create Sales Orders automatically from validated deliveries: pricelist, taxes, auto confirm/invoice, returns, batch wizard',
+    'version': '17.0.2.0.0',
+    'category': 'Inventory',
+    'author': 'Technoverse Systems',
+    'maintainer': 'Technoverse Systems',
+    'website': 'https://www.technoversesystems.com',
+    'support': 'support@technoversesystems.com',
+    'license': 'OPL-1',
+    'price': 120.0,
+    'currency': 'USD',
+    'depends': ['sale_management', 'sale_stock'],
+    'data': [
+        'security/ir.model.access.csv',
+        'wizard/auto_so_wizard_views.xml',
+        'views/stock_picking_view.xml',
+        'views/settings_views.xml',
+    ],
+    'images': ['static/description/banner.png'],
+    'installable': True,
+    'application': False,
+}
