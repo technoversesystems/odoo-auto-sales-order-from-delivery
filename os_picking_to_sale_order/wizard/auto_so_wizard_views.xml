@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="auto_so_wizard_form" model="ir.ui.view">
+        <field name="name">auto.so.wizard.form</field>
+        <field name="model">auto.so.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Sales Orders">
+                <p><field name="eligible_count" class="fw-bold"/> of the selected deliveries can get a Sales Order
+                    (done, with a customer, and no Sales Order yet).</p>
+                <group>
+                    <field name="group_by_customer"/>
+                    <field name="picking_ids" widget="many2many_tags" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_create" type="object" string="Create Sales Orders" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_auto_so_wizard" model="ir.actions.act_window">
+        <field name="name">Create Sales Orders</field>
+        <field name="res_model">auto.so.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+</odoo>
